@@ -288,6 +288,7 @@ a { color: inherit; }
 .timeline time { color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; font-size: var(--t-sm); padding-top: 3px; }
 .timeline h3 { font-size: var(--t-lg); font-weight: 700; }
 .timeline p { color: var(--ink-2); margin-top: 6px; max-width: 42em; }
+.timeline p.tl-loc { margin-top: 2px; font-size: var(--t-sm); }
 @media (max-width: 640px) { .timeline li { grid-template-columns: 1fr; gap: 4px; } }
 
 .experience h2.skills__title, .experience h2.edu__title { margin-top: clamp(56px, 6vw, 80px); }
