@@ -14,9 +14,9 @@ const PROJECTS = [
     desc: { en: "Custom WordPress theme for a cell-therapy company, with scroll animations and Korean and English content.",
             ko: "세포치료제 기업의 워드프레스 커스텀 테마를 제작하고, 스크롤 애니메이션과 국문·영문 페이지를 구현했습니다." } },
   { name: { en: "SEOULTECH Lifelong Education Center", ko: "서울과학기술대학교 평생교육원" }, group: "fivestones", url: "https://lifelong.seoultech.ac.kr", shot: "seoultech", tags: ["responsive"],
-    sector: { en: "University", ko: "대학교" }, stack: "HTML, CSS, JavaScript, PHP, jQuery", years: "2024–2025",
-    desc: { en: "Redesigned the custom PHP site of a university's continuing-education centre, then added features and maintained it.",
-            ko: "PHP 기반 평생교육원 사이트를 리뉴얼하고, 이후 기능 추가와 유지보수를 맡았습니다." } },
+    sector: { en: "University", ko: "대학교" }, stack: "HTML, CSS, JavaScript, PHP, jQuery, MySQL, Docker", years: "2024–2026",
+    desc: { en: "Redesigned the custom PHP site of a university's continuing-education centre, then added features and maintained it. Recently hardened its security against an audit checklist (admin two-factor login, encrypted personal data, upload checks, Content Security Policy, intrusion logging) and prepared it for PHP 8, testing every change first in a Docker copy of the live server.",
+            ko: "PHP 기반 평생교육원 사이트를 리뉴얼하고, 이후 기능 추가와 유지보수를 맡았습니다. 최근에는 보안 점검표에 맞춰 관리자 2단계 인증, 개인정보 암호화, 업로드 검사, CSP, 침해 탐지 로그를 적용하고 PHP 8 전환을 준비했습니다. 모든 변경은 운영과 같은 Docker 환경에서 먼저 시험한 뒤 반영했습니다." } },
   { name: { en: "J&E Korea (Dareuda by Kernels)", ko: "제이앤이 (다르다 by 커널스)" }, group: "fivestones", url: "http://www.jnekorea.com/", shot: "jne", tags: ["responsive"],
     sector: { en: "Food manufacturing", ko: "식품 제조" }, stack: "HTML, CSS, JavaScript, PHP, jQuery", years: "2023–2024",
     desc: { en: "Built the multilingual corporate site in Korean, English, Japanese and Chinese, and added new features.",
@@ -113,6 +113,8 @@ const ENTERPRISE = [
   { client: { en: "Hyundai Motor Company", ko: "현대자동차" },
     title: { en: "Security certification activity management system (SCOP)", ko: "보안인증활동 관리시스템(SCOP)" },
     period: "09.2025 – 03.2026", team: "large",
+    teamText: { en: "Team of 12 (PM 1, planning 1, QA 1, PL 2, design 1, markup 1, developers 5)",
+                ko: "12명 (PM 1, 설계 1, QA 1, PL 2, 디자인 1, 퍼블 1, 개발 5)" },
     role: { en: "Backend development", ko: "백엔드 개발" },
     summary: { en: "A new system that brings Hyundai's security-certification process into one place: certification scopes, periodic and ad-hoc inspections, and inquiries, with interfaces to related internal systems.",
                ko: "현대자동차의 보안인증활동 관리 프로세스를 시스템화한 신규 구축 프로젝트입니다. 인증범위, 정기·상시 점검, 업무 문의를 관리하고 유관 시스템과 연동합니다." },
@@ -128,7 +130,7 @@ const ENTERPRISE = [
                   "업무문의 게시판 관리",
                   "메일 템플릿 관리, 메일 발송 이력 관리",
                   "유관 시스템 I/F 연동, 유지보수와 확장성을 고려한 H/W·S/W·DB 구조 설계"] },
-    stack: "Java, Spring Boot, MySQL, Vue.js, GitLab, Jenkins, SonarQube",
+    stack: "Java, Spring Boot, MySQL, Vue.js, GitLab, Jenkins, SonarQube, Figma",
     press: "https://www.betanews.net/article/view/beta202508080063" },
 
   { client: { en: "Hyundai Motor Company", ko: "현대자동차" },
@@ -242,7 +244,7 @@ function renderEnterprise() {
         <a class="proj__press" target="_blank" rel="noopener"></a>
       </div>`;
     li.querySelector("time").textContent = p.period;
-    li.querySelector(".proj__team").textContent = t.team(p.team);
+    li.querySelector(".proj__team").textContent = p.teamText ? p.teamText[lang] : t.team(p.team);
     li.querySelector(".proj__role").textContent = p.role[lang];
     li.querySelector(".proj__client").textContent = p.client[lang];
     li.querySelector("h3").textContent = p.title[lang];
